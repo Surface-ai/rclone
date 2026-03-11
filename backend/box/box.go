@@ -190,7 +190,8 @@ See: https://developer.box.com/guides/authentication/jwt/as-user/
 func usesJWTAuth(m configmap.Mapper) bool {
 	jsonFile, okFile := m.Get("box_config_file")
 	jsonFileCredentials, okCredentials := m.Get("config_credentials")
-	return (okFile || okCredentials) && (jsonFile != "" || jsonFileCredentials != "")
+	boxSubType, boxSubTypeOk := m.Get("box_sub_type")
+	return (okFile || okCredentials) && boxSubTypeOk && (jsonFile != "" || jsonFileCredentials != "") && boxSubType != ""
 }
 
 func getOAuthConfig(m configmap.Mapper, opt *Options) *oauthutil.Config {
